@@ -17,10 +17,9 @@ public class UserRegistration {
     String email = "test" + Math.random() + "@gmail.com";
 
     @BeforeClass
-    @Parameters({"browserName"})
-    public void setUp(@Optional("chrome") String browser) {
+    public void setUp() {
         driver = new ThreadLocal<>();
-        driver.set(new Driver(browser));
+        driver.set(new Driver());
         driver.get().browser().navigateToUrl("https://automationexercise.com");
         // driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
     }

@@ -21,8 +21,8 @@ public class TestNGListener implements IExecutionListener, ITestListener, IInvok
 
     @Override
     public void onExecutionStart() {
-        System.out.println("**************** Welcome to Selenium Framework *****************");
         initializeProperties();
+        System.out.println("**************** Welcome to Selenium Framework *****************");
         if(frameworkConfig.getProperty("cleanAllureReportBeforeExecution").equalsIgnoreCase("true")) {
             AllureReportHelper.cleanAllureReport();
         }

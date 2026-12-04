@@ -12,7 +12,7 @@ import static utilities.PropertiesManager.frameworkConfig;
 public class ChromeDriverFactory extends DriverAbstract {
 
     @Override
-    public WebDriver startDriver() {
+    public ChromeOptions getOptions() {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--incognito");
         if(frameworkConfig.getProperty("headlessMode").equalsIgnoreCase("true")) {
@@ -23,8 +23,12 @@ public class ChromeDriverFactory extends DriverAbstract {
         options.addArguments("--window-size=" + frameworkConfig.getProperty("windowSize"));
         options.setPageLoadTimeout(Duration.ofSeconds(Long.parseLong(PropertiesManager.frameworkConfig.getProperty("pageLoadTimeout"))));
         options.setScriptTimeout(Duration.ofSeconds(Long.parseLong(PropertiesManager.frameworkConfig.getProperty("scriptTimeout"))));
+        return options;
+    }
 
-        driver = new ChromeDriver(options);
+    @Override
+    public WebDriver startDriver() {
+        driver = new ChromeDriver(getOptions());
         return driver;
     }
 }

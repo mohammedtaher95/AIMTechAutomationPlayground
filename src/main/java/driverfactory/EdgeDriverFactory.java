@@ -12,7 +12,7 @@ import static utilities.PropertiesManager.frameworkConfig;
 public class EdgeDriverFactory extends DriverAbstract {
 
     @Override
-    public WebDriver startDriver() {
+    public EdgeOptions getOptions() {
         EdgeOptions options = new EdgeOptions();
         options.addArguments("--incognito");
         if(frameworkConfig.getProperty("headlessMode").equalsIgnoreCase("true")) {
@@ -23,9 +23,12 @@ public class EdgeDriverFactory extends DriverAbstract {
         options.addArguments("--window-size=" + frameworkConfig.getProperty("windowSize"));
         options.setPageLoadTimeout(Duration.ofSeconds(Long.parseLong(PropertiesManager.frameworkConfig.getProperty("pageLoadTimeout"))));
         options.setScriptTimeout(Duration.ofSeconds(Long.parseLong(PropertiesManager.frameworkConfig.getProperty("scriptTimeout"))));
+        return options;
+    }
 
-
-        driver = new EdgeDriver(options);
+    @Override
+    public WebDriver startDriver() {
+        driver = new EdgeDriver(getOptions());
         return driver;
     }
 }
