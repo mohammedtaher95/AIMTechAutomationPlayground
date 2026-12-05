@@ -14,7 +14,7 @@ public class TestNGHelper {
         test = suite.getTests().get(0);
         suite.setName("AIMTech Framework Test Suite");
 
-        if (frameworkConfig.getProperty("parallelExecution").equalsIgnoreCase("Normal")) {
+        if (frameworkConfig.getProperty("parallelExecution").equalsIgnoreCase("off")) {
             initializeNormalExecution(suite);
         }
 

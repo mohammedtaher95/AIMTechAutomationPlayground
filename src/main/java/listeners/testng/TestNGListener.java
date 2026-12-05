@@ -26,14 +26,27 @@ public class TestNGListener implements IExecutionListener, ITestListener, IInvok
         if(frameworkConfig.getProperty("cleanAllureReportBeforeExecution").equalsIgnoreCase("true")) {
             AllureReportHelper.cleanAllureReport();
         }
+
+        if(frameworkConfig.getProperty("appiumPlatform").equalsIgnoreCase("android") || frameworkConfig.getProperty("appiumPlatform").equalsIgnoreCase("ios")) {
+            System.out.println("**************** Starting Appium Server *****************");
+            utilities.appiumserver.AppiumServerConfigurations.startServer();
+        } else {
+            System.out.println("**************** Starting Selenium Server *****************");
+        }
     }
 
     @Override
     public void onExecutionFinish() {
         System.out.println("********************* End of Execution *********************");
+        if(frameworkConfig.getProperty("appiumPlatform").equalsIgnoreCase("android") || frameworkConfig.getProperty("appiumPlatform").equalsIgnoreCase("ios")) {
+            System.out.println("**************** Stopping Appium Server *****************");
+            utilities.appiumserver.AppiumServerConfigurations.stopServer();
+        }
+
         if(frameworkConfig.getProperty("openReportAfterExecution").equalsIgnoreCase("true")) {
             AllureReportHelper.openAllureReport();
         }
+
     }
 
     @Override
@@ -53,38 +66,38 @@ public class TestNGListener implements IExecutionListener, ITestListener, IInvok
         System.out.println("****************  Success of Test  *****************");
     }
 
-    @Override
-    public void onTestFailure(ITestResult result) {
-        System.out.println("Test Failed");
-        System.out.println("Taking screen shot.....");
-
-        Driver driver = null;
-        ThreadLocal<Driver> driverThreadLocal;
-        Field[] fields = result.getInstance().getClass().getDeclaredFields();
-
-        try {
-            for (Field field : fields) {
-                if (field.getType() == Driver.class) {
-                    driver = (Driver) field.get(result.getInstance());
-                }
-
-                if (field.getType() == ThreadLocal.class) {
-                    driverThreadLocal = (ThreadLocal<Driver>) field.get(result.getInstance());
-                    driver = driverThreadLocal.get();
-                }
-            }
-        } catch (IllegalAccessException exception) {
-            System.out.println("Unable to get field, Field Should be public");
-        }
-
-        ScreenshotManager.captureScreenshot(driver.getDriver(), result.getName());
-        String screenshotPath = System.getProperty("user.dir") + "/screenshots/" + result.getName() + ".jpg";
-        AllureReportHelper.attachScreenshot(screenshotPath, result.getName());
-    }
+    //@Override
+//    public void onTestFailure(ITestResult result) {
+//        System.out.println("Test Failed");
+//        System.out.println("Taking screen shot.....");
+//
+//        Driver driver = null;
+//        ThreadLocal<Driver> driverThreadLocal;
+//        Field[] fields = result.getInstance().getClass().getDeclaredFields();
+//
+//        try {
+//            for (Field field : fields) {
+//                if (field.getType() == Driver.class) {
+//                    driver = (Driver) field.get(result.getInstance());
+//                }
+//
+//                if (field.getType() == ThreadLocal.class) {
+//                    driverThreadLocal = (ThreadLocal<Driver>) field.get(result.getInstance());
+//                    driver = driverThreadLocal.get();
+//                }
+//            }
+//        } catch (IllegalAccessException exception) {
+//            System.out.println("Unable to get field, Field Should be public");
+//        }
+//
+//        ScreenshotManager.captureScreenshot(driver.getDriver(), result.getName());
+//        String screenshotPath = System.getProperty("user.dir") + "/screenshots/" + result.getName() + ".jpg";
+//        AllureReportHelper.attachScreenshot(screenshotPath, result.getName());
+//    }
 
     @Override
     public void alter(List<XmlSuite> suites) {
         // This method is called before the test suite is executed
-        suites.set(0, TestNGHelper.suiteGenerator(suites.get(0)));
+        // suites.set(0, TestNGHelper.suiteGenerator(suites.get(0)));
     }
 }
